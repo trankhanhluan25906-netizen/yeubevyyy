@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Luân Yêu Tường Vy quóoooooooooo</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff7aa2, #ff2e63, #ffa3c8);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    h1 {
+        position: absolute;
+        top: 8%;
+        font-size: 48px;
+        text-shadow: 0 0 15px black;
+    }
+
+    /* Tim lớn nhịp đập */
+    .big-heart {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        background: red;
+        transform: rotate(45deg);
+        animation: beat 1s infinite;
+    }
+
+    .big-heart:before,
+    .big-heart:after {
+        content: "";
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .big-heart:before {
+        top: -75px;
+        left: 0;
+    }
+
+    .big-heart:after {
+        left: -75px;
+        top: 0;
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: rotate(45deg) scale(1); }
+        50% { transform: rotate(45deg) scale(1.2); }
+    }
+
+    /* Tim nhỏ bay lên */
+    .small-heart {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: floatUp 4s linear forwards;
+        opacity: 0.9;
+    }
+
+    .small-heart:before,
+    .small-heart:after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: pink;
+        border-radius: 50%;
+    }
+
+    .small-heart:before {
+        top: -15px;
+    }
+
+    .small-heart:after {
+        left: -15px;
+    }
+
+    /* Chữ bay lên */
+    .floating-text {
+        position: absolute;
+        font-size: 25px;
+        font-weight: bold;
+        color: #ffe6f2;
+        text-shadow: 0 0 8px black;
+        animation: floatUp 4s linear forwards;
+        opacity: 0;
+        white-space: nowrap;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Yêu Tường Vy ❤️</h1>
+<div class="big-heart"></div>
+
+<script>
+    // Tạo tim nhỏ bay lên
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("small-heart");
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        heart.style.width = heart.style.height = (Math.random() * 20 + 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 40000);
+    }, 180); // tim bay liên tục nhiều hơn
+
+    // Tạo chữ Tường Vy bay lên nhiều
+    setInterval(() => {
+	const text = document.createElement("div");
+        text.classList.add("floating-text");
+
+        const list = ["Khánh Luân yeeuu Tường Vy 💗", "Vy 💕", "Yêu Vy ❤️", "Khánh Luân 🌸"];
+        text.innerText = list[Math.floor(Math.random() * list.length)];
+
+        text.style.left = Math.random() * 100 + "vw";
+        text.style.fontSize = (Math.random() * 12 + 22) + "px";
+        text.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(text);
+
+        setTimeout(() => text.remove(), 40000);
+    }, 300); // chữ nhiều & đều
+</script>
+
+</body>
+</html>
